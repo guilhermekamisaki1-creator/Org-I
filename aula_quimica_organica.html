@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula Completa — Química Orgânica: Funções Oxigenadas, Nitrogenadas, Ácidos Graxos e Lipídeos</title>
+<style>
+:root{
+  --bg:#f6f7fb;
+  --bg-card:#ffffff;
+  --primary:#1a3a6e;
+  --primary-2:#2c5aa0;
+  --accent:#e76f51;
+  --accent-2:#f4a261;
+  --green:#2a9d8f;
+  --red:#c0392b;
+  --blue:#264653;
+  --gray:#e9ecef;
+  --gray-dark:#495057;
+  --text:#1f2933;
+  --text-soft:#52606d;
+  --border:#dde3ec;
+  --shadow:0 4px 20px rgba(26,58,110,0.08);
+  --shadow-strong:0 8px 30px rgba(26,58,110,0.12);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  font-size:16px;
+}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* Header */
+header.hero{
+  background:linear-gradient(135deg,#1a3a6e 0%,#2c5aa0 60%,#3a7bd5 100%);
+  color:white;
+  padding:60px 0 70px;
+  position:relative;
+  overflow:hidden;
+}
+header.hero::before{
+  content:"";position:absolute;top:-50%;right:-10%;width:500px;height:500px;
+  background:radial-gradient(circle,rgba(231,111,81,0.25) 0%,transparent 70%);
+  border-radius:50%;
+}
+header.hero::after{
+  content:"";position:absolute;bottom:-30%;left:-10%;width:400px;height:400px;
+  background:radial-gradient(circle,rgba(42,157,143,0.22) 0%,transparent 70%);
+  border-radius:50%;
+}
+.hero-content{position:relative;z-index:2}
+.eyebrow{
+  display:inline-block;background:rgba(255,255,255,0.15);backdrop-filter:blur(8px);
+  padding:6px 16px;border-radius:50px;font-size:0.85rem;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px;
+  border:1px solid rgba(255,255,255,0.2);
+}
+header h1{
+  font-size:2.6rem;font-weight:800;line-height:1.2;margin-bottom:14px;
+  letter-spacing:-0.5px;
+}
+header h1 span{color:#f4a261}
+header p.subtitle{font-size:1.15rem;opacity:0.92;max-width:780px;font-weight:300}
+.hero-meta{display:flex;flex-wrap:wrap;gap:20px;margin-top:28px;font-size:0.92rem}
+.hero-meta span{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);padding:8px 16px;border-radius:8px}
+
+/* Navigation */
+nav.toc{
+  background:var(--bg-card);
+  border-radius:var(--radius);
+  padding:28px 32px;
+  margin:-40px auto 40px;
+  box-shadow:var(--shadow-strong);
+  position:relative;
+  z-index:5;
+  max-width:1180px;
+}
+nav.toc h2{font-size:1.15rem;color:var(--primary);margin-bottom:16px;font-weight:700;display:flex;align-items:center;gap:10px}
+nav.toc h2::before{content:"📚";font-size:1.4rem}
+nav.toc ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 24px;counter-reset:item}
+nav.toc li{counter-increment:item;font-size:0.95rem}
+nav.toc li a{
+  color:var(--text-soft);text-decoration:none;padding:7px 0;display:flex;align-items:center;
+  gap:12px;transition:all 0.2s;border-bottom:1px dashed transparent;
+}
+nav.toc li a::before{
+  content:counter(item,decimal-leading-zero);
+  font-weight:700;color:var(--accent);font-size:0.85rem;
+  min-width:30px;
+}
+nav.toc li a:hover{color:var(--primary);border-bottom-color:var(--accent)}
+
+/* Sections */
+section{
+  background:var(--bg-card);
+  border-radius:var(--radius);
+  padding:42px 46px;
+  margin-bottom:32px;
+  box-shadow:var(--shadow);
+  scroll-margin-top:20px;
+}
+section h2.section-title{
+  font-size:1.85rem;color:var(--primary);font-weight:800;
+  margin-bottom:8px;letter-spacing:-0.4px;display:flex;align-items:center;gap:14px;
+}
+section h2.section-title .num{
+  background:linear-gradient(135deg,var(--accent) 0%,var(--accent-2) 100%);
+  color:white;font-size:1.05rem;width:42px;height:42px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-weight:800;
+  box-shadow:0 4px 12px rgba(231,111,81,0.3);
+}
+.section-subtitle{color:var(--text-soft);font-size:1.02rem;margin-bottom:28px;padding-left:56px;font-style:italic}
+h3{font-size:1.3rem;color:var(--primary-2);margin:32px 0 14px;font-weight:700;border-left:4px solid var(--accent);padding-left:14px}
+h4{font-size:1.08rem;color:var(--blue);margin:22px 0 10px;font-weight:700}
+p{margin-bottom:14px;color:var(--text)}
+
+/* Special boxes */
+.def-box{
+  background:linear-gradient(135deg,#fef6f0 0%,#fef0e3 100%);
+  border-left:5px solid var(--accent);
+  padding:18px 24px;border-radius:10px;margin:18px 0;
+}
+.def-box strong:first-child{color:var(--accent);text-transform:uppercase;font-size:0.82rem;letter-spacing:1px;display:block;margin-bottom:6px}
+
+.tip-box{
+  background:linear-gradient(135deg,#e8f5f3 0%,#d4ebe7 100%);
+  border-left:5px solid var(--green);
+  padding:18px 24px;border-radius:10px;margin:18px 0;
+}
+.tip-box strong:first-child{color:var(--green);text-transform:uppercase;font-size:0.82rem;letter-spacing:1px;display:block;margin-bottom:6px}
+
+.warn-box{
+  background:linear-gradient(135deg,#fef2f2 0%,#fde6e6 100%);
+  border-left:5px solid var(--red);
+  padding:18px 24px;border-radius:10px;margin:18px 0;
+}
+.warn-box strong:first-child{color:var(--red);text-transform:uppercase;font-size:0.82rem;letter-spacing:1px;display:block;margin-bottom:6px}
+
+.note-box{
+  background:linear-gradient(135deg,#eef2f9 0%,#e3eaf5 100%);
+  border-left:5px solid var(--primary-2);
+  padding:18px 24px;border-radius:10px;margin:18px 0;
+}
+.note-box strong:first-child{color:var(--primary-2);text-transform:uppercase;font-size:0.82rem;letter-spacing:1px;display:block;margin-bottom:6px}
+
+.complement{
+  background:#fffbeb;
+  border:1px dashed #d4a72c;
+  border-radius:10px;padding:16px 22px;margin:18px 0;font-size:0.96rem;
+}
+.complement strong:first-child{color:#9c6f00;display:block;margin-bottom:4px}
+
+/* Formulas / chemical */
+.formula{
+  font-family:'Cambria Math','Latin Modern Math','Times New Roman',serif;
+  background:#f4f6fb;padding:14px 20px;border-radius:8px;
+  margin:12px 0;font-size:1.08rem;border-left:3px solid var(--primary-2);
+  overflow-x:auto;white-space:nowrap;
+}
+.reaction{
+  background:#f4f6fb;padding:18px 22px;border-radius:8px;margin:14px 0;
+  font-family:'Cambria Math',serif;font-size:1.05rem;
+  text-align:center;border:1px solid var(--border);
+}
+sub{font-size:0.72em;vertical-align:sub}
+sup{font-size:0.72em;vertical-align:super}
+
+/* Table */
+table{
+  width:100%;border-collapse:collapse;margin:18px 0;
+  background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.04);
+}
+th{
+  background:linear-gradient(135deg,var(--primary) 0%,var(--primary-2) 100%);
+  color:white;padding:13px 16px;text-align:left;font-weight:600;font-size:0.95rem;
+}
+td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:0.95rem;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:#f9fafc}
+td.green{color:var(--green);font-weight:600}
+td.red{color:var(--red);font-weight:600}
+
+/* Two columns */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:18px 0}
+.col-card{background:#f9fafc;border:1px solid var(--border);border-radius:10px;padding:18px 22px}
+.col-card h4{margin-top:0;color:var(--primary)}
+
+/* Video buttons */
+.videos-block{
+  background:linear-gradient(135deg,#1a3a6e 0%,#264653 100%);
+  border-radius:14px;padding:28px 32px;margin:24px 0;color:white;
+}
+.videos-block h4{color:white;margin:0 0 8px;font-size:1.15rem;display:flex;align-items:center;gap:10px}
+.videos-block h4::before{content:"▶";color:#ff4444;font-size:1.1rem}
+.videos-block p.video-intro{color:rgba(255,255,255,0.85);font-size:0.95rem;margin-bottom:18px}
+.video-btns{display:flex;flex-wrap:wrap;gap:12px}
+.video-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.25);
+  color:white;text-decoration:none;padding:11px 18px;
+  border-radius:8px;font-size:0.92rem;font-weight:500;
+  transition:all 0.25s;backdrop-filter:blur(8px);
+}
+.video-btn:hover{background:rgba(255,68,68,0.85);border-color:rgba(255,68,68,1);transform:translateY(-2px)}
+.video-btn::before{content:"▶";color:#ff4444;font-size:0.85rem;background:white;padding:4px 6px;border-radius:4px}
+.video-btn:hover::before{background:white;color:#ff4444}
+
+/* Steps */
+.steps{counter-reset:step;margin:18px 0}
+.step{
+  counter-increment:step;background:#f9fafc;border:1px solid var(--border);
+  border-radius:10px;padding:16px 20px 16px 60px;margin:10px 0;position:relative;
+}
+.step::before{
+  content:counter(step);position:absolute;left:16px;top:16px;
+  width:32px;height:32px;background:var(--primary-2);color:white;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:0.95rem;
+}
+
+/* Lists */
+ul.clean{list-style:none;padding-left:0;margin:12px 0}
+ul.clean li{padding:6px 0 6px 28px;position:relative}
+ul.clean li::before{content:"→";color:var(--accent);position:absolute;left:0;font-weight:bold}
+ul.bullet{padding-left:24px;margin:12px 0}
+ul.bullet li{margin-bottom:6px}
+
+/* Highlight */
+.hl{background:linear-gradient(120deg,#ffe5b4 0%,#ffe5b4 100%);background-repeat:no-repeat;background-size:100% 0.4em;background-position:0 88%;padding:0 2px}
+.hl-acc{color:var(--accent);font-weight:700}
+.hl-pri{color:var(--primary);font-weight:700}
+.hl-grn{color:var(--green);font-weight:700}
+.hl-red{color:var(--red);font-weight:700}
+
+/* Question card (Lista 5) */
+.question{
+  background:#fafbfd;border:1px solid var(--border);
+  border-radius:12px;padding:24px 28px;margin:18px 0;
+}
+.q-header{
+  display:flex;align-items:center;gap:12px;margin-bottom:12px;
+  padding-bottom:10px;border-bottom:2px solid var(--border);
+}
+.q-num{
+  background:var(--accent);color:white;font-weight:800;
+  padding:5px 13px;border-radius:6px;font-size:0.95rem;
+}
+.q-source{color:var(--text-soft);font-size:0.88rem;font-style:italic}
+.q-statement{margin:12px 0;color:var(--gray-dark);font-size:0.97rem}
+.q-resolution{background:white;border-left:4px solid var(--green);padding:14px 18px;border-radius:0 8px 8px 0;margin-top:14px}
+.q-resolution strong:first-child{color:var(--green);text-transform:uppercase;font-size:0.82rem;letter-spacing:1px;display:block;margin-bottom:8px}
+.q-answer{background:#e8f5f3;padding:10px 16px;border-radius:8px;margin-top:12px;font-weight:600;color:#1d6b62}
+
+/* Diagram (text-based) */
+.diagram{
+  background:#1f2933;color:#e9ecef;
+  font-family:'Courier New',monospace;font-size:0.92rem;
+  padding:18px 22px;border-radius:10px;margin:16px 0;
+  white-space:pre;overflow-x:auto;line-height:1.55;
+}
+
+/* Final review */
+.review-card{
+  background:linear-gradient(135deg,#fff8e1 0%,#fef0c5 100%);
+  border:2px solid #d4a72c;border-radius:12px;padding:20px 26px;margin:14px 0;
+}
+.review-card h4{color:#7a5800;margin-top:0}
+.review-card ul.clean li::before{color:#7a5800}
+
+/* Footer */
+footer{
+  text-align:center;padding:40px 20px 30px;color:var(--text-soft);font-size:0.9rem;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  header h1{font-size:1.85rem}
+  section{padding:28px 22px}
+  section h2.section-title{font-size:1.45rem}
+  .section-subtitle{padding-left:0}
+  .two-col{grid-template-columns:1fr}
+  nav.toc{padding:22px 20px}
+  nav.toc ol{grid-template-columns:1fr}
+  .videos-block{padding:22px 20px}
+  table{font-size:0.85rem}
+  th,td{padding:9px 11px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container hero-content">
+    <span class="eyebrow">Aula Premium — 2º Ano EM</span>
+    <h1>Química Orgânica:<br><span>Funções, Ácidos Graxos, Lipídeos e Funções Nitrogenadas</span></h1>
+    <p class="subtitle">Aula completa, do zero ao avançado, para preparação aos vestibulares mais concorridos do Brasil. Cobre tudo do caderno + Lista 5 resolvida e comentada.</p>
+    <div class="hero-meta">
+      <span>📘 Química Orgânica</span>
+      <span>🎯 Vestibular & ENEM</span>
+      <span>⏱️ Aula completa</span>
+      <span>📝 Lista 5 resolvida</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+<nav class="toc">
+  <h2>Sumário da Aula</h2>
+  <ol>
+    <li><a href="#sec1">Álcool e Fenol</a></li>
+    <li><a href="#sec2">Funções Carbonílicas — Aldeídos e Cetonas</a></li>
+    <li><a href="#sec3">Enóis e Tautomeria</a></li>
+    <li><a href="#sec4">Funções Carboxiladas — Ácidos e Ésteres</a></li>
+    <li><a href="#sec5">Reações de Ácidos Carboxílicos</a></li>
+    <li><a href="#sec6">Ácidos Graxos</a></li>
+    <li><a href="#sec7">Lipídeos e Triglicerídeos</a></li>
+    <li><a href="#sec8">Reações de Triglicerídeos</a></li>
+    <li><a href="#sec9">Sabões, Detergentes e Micelas</a></li>
+    <li><a href="#sec10">Funções Nitrogenadas — Aminas e Amidas</a></li>
+    <li><a href="#sec11">Lista 5 — Resolução Comentada</a></li>
+    <li><a href="#sec12">Revisão Final & Vídeos</a></li>
+  </ol>
+</nav>
+
+<!-- ====================== SEÇÃO 1: ÁLCOOL E FENOL ====================== -->
+<section id="sec1">
+  <h2 class="section-title"><span class="num">1</span>Álcool e Fenol</h2>
+  <p class="section-subtitle">A base das funções oxigenadas — onde tudo começa.</p>
+
+  <h3>Visão geral</h3>
+  <p>As <strong>funções oxigenadas</strong> são compostos orgânicos que contêm <strong>oxigênio</strong> na cadeia carbônica. As mais cobradas em vestibular são: álcool, fenol, éter, aldeído, cetona, ácido carboxílico e éster. Antes de entrar nas funções "principais" da nossa aula (ácidos graxos e lipídeos), precisamos dominar a base: <span class="hl">álcool e fenol</span> — porque essas funções aparecem dentro de moléculas maiores (como o glicerol nos triglicerídeos).</p>
+
+  <h3>Álcool</h3>
+  <div class="def-box">
+    <strong>Definição</strong>
+    Função orgânica caracterizada pelo grupo <strong>hidroxila (–OH)</strong> ligado a um carbono <strong>saturado</strong> (4 ligações simples, sp³, geometria tetraédrica) e <strong>não pertencente a anel aromático</strong>.
+  </div>
+  <div class="formula">Grupo funcional do álcool: &nbsp; –C–OH &nbsp;(C com 4 ligações simples, sp³, tetraédrico)</div>
+
+  <h4>Classificação quanto ao carbono da hidroxila</h4>
+  <table>
+    <tr><th>Tipo</th><th>Característica</th><th>Exemplo</th></tr>
+    <tr><td><strong>Primário</strong></td><td>OH em carbono ligado a apenas 1 outro C</td><td>H₃C–CH₂–OH (etanol)</td></tr>
+    <tr><td><strong>Secundário</strong></td><td>OH em carbono ligado a 2 outros C</td><td>H₃C–CH(OH)–CH₃ (propan-2-ol)</td></tr>
+    <tr><td><strong>Terciário</strong></td><td>OH em carbono ligado a 3 outros C</td><td>(CH₃)₃C–OH (2-metil-propan-2-ol)</td></tr>
+  </table>
+
+  <h3>Fenol</h3>
+  <div class="def-box">
+    <strong>Definição</strong>
+    Composto orgânico em que a <strong>hidroxila (–OH) está ligada diretamente a um carbono de anel aromático</strong> (geralmente o anel benzênico). <span class="hl-red">Não é álcool!</span> A diferença é justamente essa: o OH no anel.
+  </div>
+
+  <h4>Nomenclatura — posições no anel benzênico</h4>
+  <p>Quando há 2 substituintes no anel, podemos usar dois sistemas: <strong>numérico</strong> (mais moderno) ou pelos <strong>prefixos orto/meta/para</strong>:</p>
+  <ul class="clean">
+    <li><strong class="hl-acc">orto-</strong> → posições <strong>1 e 2</strong> (substituintes em carbonos vizinhos)</li>
+    <li><strong class="hl-acc">meta-</strong> → posições <strong>1 e 3</strong> (separados por 1 carbono)</li>
+    <li><strong class="hl-acc">para-</strong> → posições <strong>1 e 4</strong> (em lados opostos)</li>
+  </ul>
+
+  <h4>Exemplos do caderno</h4>
+  <div class="two-col">
+    <div class="col-card">
+      <h4>Mono-substituído</h4>
+      <p>Fenol com um grupo isopropil na posição 3 (carbono meta):</p>
+      <div class="formula">3-isopropil-fenol &nbsp;ou&nbsp; meta-isopropil-fenol</div>
+    </div>
+    <div class="col-card">
+      <h4>Tri-substituído</h4>
+      <p>Anel benzênico com 3 hidroxilas nas posições 1, 2 e 3:</p>
+      <div class="formula">1,2,3-trifenol &nbsp;(trihidroxibenzeno)</div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <strong>Pegadinha clássica</strong>
+    Uma molécula com OH em Csp² <strong>aromático</strong> = <strong>FENOL</strong>. Uma molécula com OH em Csp² <strong>não aromático</strong> (em dupla C=C de alceno) = <strong>ENOL</strong> (veja seção 3). Uma molécula com OH em Csp³ saturado = <strong>ÁLCOOL</strong>. Confundir isso é o erro mais comum em prova!
+  </div>
+
+  <div class="videos-block">
+    <h4>Vídeo recomendado</h4>
+    <p class="video-intro">Para fixar funções oxigenadas em geral (incluindo álcool e fenol):</p>
+    <div class="video-btns">
+      <a class="video-btn" href="https://www.youtube.com/watch?v=ZyoGoLlzSZ4" target="_blank" rel="noopener">Funções Oxigenadas — Stoodi</a>
+      <a class="video-btn" href="https://www.youtube.com/watch?v=83yLiBEv4mM" target="_blank" rel="noopener">Funções Oxigenadas Completas — Aula</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SEÇÃO 2: ALDEÍDOS E CETONAS ====================== -->
+<section id="sec2">
+  <h2 class="section-title"><span class="num">2</span>Funções Carbonílicas — Aldeídos e Cetonas</h2>
+  <p class="section-subtitle">A "carbonila" (C=O) é o coração de quase toda a química orgânica avançada.</p>
+
+  <h3>O que é a carbonila?</h3>
+  <p>A <strong>carbonila</strong> é o grupo formado por <strong>carbono e oxigênio ligados por dupla ligação</strong> (C=O). Dependendo de <em>onde</em> ela está na cadeia, surgem duas funções diferentes:</p>
+
+  <div class="two-col">
+    <div class="col-card">
+      <h4>🟦 Aldeído</h4>
+      <p>Possui oxigênio ligado por dupla a um <strong>carbono primário</strong> que contém H. Chamamos isso de <strong>carbonila primária</strong>.</p>
+      <div class="formula">R–CHO &nbsp;ou&nbsp; R–C(=O)–H</div>
+      <p>O grupo CHO <strong>sempre fica na extremidade</strong> da cadeia.</p>
+    </div>
+    <div class="col-card">
+      <h4>🟥 Cetona</h4>
+      <p>Possui oxigênio ligado por dupla a um <strong>carbono secundário</strong> da cadeia. Chamamos de <strong>carbonila secundária</strong>.</p>
+      <div class="formula">R–CO–R' &nbsp;ou&nbsp; R–C(=O)–R'</div>
+      <p>A carbonila <strong>nunca está na ponta</strong> da cadeia (precisa de 2 carbonos vizinhos).</p>
+    </div>
+  </div>
+
+  <h3>Nomenclatura IUPAC</h3>
+  <table>
+    <tr><th>Função</th><th>Sufixo IUPAC</th><th>Observação</th></tr>
+    <tr><td><strong>Aldeído</strong></td><td>prefixo + an + <strong class="hl-acc">AL</strong></td><td>Carbono da carbonila é sempre o C1 (não precisa numerar)</td></tr>
+    <tr><td><strong>Cetona</strong></td><td>prefixo + an + <strong class="hl-acc">ONA</strong></td><td>Numera-se a posição da carbonila quando o grupo funcional tiver <strong>pelo menos 5 carbonos</strong></td></tr>
+  </table>
+
+  <h3>Nomenclatura USUAL</h3>
+  <table>
+    <tr><th>Função</th><th>Forma usual</th><th>Exemplo</th></tr>
+    <tr><td><strong>Aldeído</strong></td><td>aldeído _____ICO</td><td>aldeído propílico (= propanal)</td></tr>
+    <tr><td><strong>Cetona</strong></td><td>radical-radical-Cetona (em ordem alfabética)</td><td>etil-metil-cetona (= butanona)</td></tr>
+  </table>
+
+  <h3>Exemplos completos do caderno</h3>
+  <table>
+    <tr><th>Fórmula</th><th>IUPAC</th><th>Usual</th></tr>
+    <tr><td>H₃C–CH₂–CHO</td><td>Propanal</td><td>aldeído propílico</td></tr>
+    <tr><td>H₃C–CO–CH₂–CH₃</td><td>Butanona</td><td>etil-metil-cetona</td></tr>
+    <tr><td>(CH₃)CH(CH₃)–CH₂–CHO</td><td>2-metil-butanal</td><td>—</td></tr>
+    <tr><td>OHC–CH₂–CHO</td><td>Propanodial</td><td>—</td></tr>
+    <tr><td>H₃C–CH₂–CO–CH₂–CH₃</td><td>Pentan-3-ona</td><td>dietil-cetona</td></tr>
+    <tr><td>(CH₃)₃C–CO–CH₂–CH₃</td><td>2,2-dimetil-pentan-3-ona</td><td>tércbutil-etil-cetona</td></tr>
+    <tr><td>C₆H₅–CHO (fenil–CHO)</td><td>Fenil-metanal</td><td>aldeído benzílico (benzaldeído)</td></tr>
+    <tr><td>C₆H₅–CO–CH₂–CH₃</td><td>1-fenil-propan-1-ona</td><td>etil-fenil-cetona</td></tr>
+    <tr><td>CH₂=CH–CO–CH₃</td><td>But-3-en-2-ona</td><td>metil-vinil-cetona</td></tr>
+  </table>
+
+  <div class="note-box">
+    <strong>Por que numerar a partir de 5 carbonos?</strong>
+    Com 3 ou 4 carbonos, a cetona só pode estar em uma posição possível (no carbono central). Com 5 ou mais carbonos, surgem ambiguidades — então a IUPAC exige o número que indica a posição da carbonila. <em>Ex.: pentan-2-ona ≠ pentan-3-ona.</em>
+  </div>
+
+  <h3>Principais compostos e aplicações</h3>
+  <table>
+    <tr><th>Composto</th><th>Nome IUPAC</th><th>Aplicação</th></tr>
+    <tr><td><strong>Formol / Formaldeído</strong></td><td>Metanal (HCHO)</td><td>Preservação de tecidos biológicos; tratamentos capilares ("escova progressiva")</td></tr>
+    <tr><td><strong>Acetona</strong></td><td>Propanona (CH₃COCH₃)</td><td>Removedor de esmaltes; solvente</td></tr>
+  </table>
+
+  <div class="warn-box">
+    <strong>Atenção — Formol e câncer</strong>
+    O formaldeído é classificado como carcinogênico humano. Tratamentos capilares com formol são proibidos pela ANVISA. Esse tema cai em ENEM com viés social!
+  </div>
+
+  <div class="videos-block">
+    <h4>Vídeo recomendado</h4>
+    <p class="video-intro">Aula completa de aldeídos e cetonas com o professor Paulo Valim (Química com Paulo Valim):</p>
+    <div class="video-btns">
+      <a class="video-btn" href="https://www.youtube.com/watch?v=8Z4kJ5jHBCM" target="_blank" rel="noopener">Aldeído e Cetona — Paulo Valim</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SEÇÃO 3: ENÓIS E TAUTOMERIA ====================== -->
+<section id="sec3">
+  <h2 class="section-title"><span class="num">3</span>Enóis e Tautomeria</h2>
+  <p class="section-subtitle">Um caso fascinante de "molécula que se transforma em outra" — cai muito em vestibular.</p>
+
+  <h3>O que é um ENOL?</h3>
+  <div class="def-box">
+    <strong>Definição</strong>
+    Enol é o composto que possui <strong>hidroxila (OH) ligada a um Csp² não aromático</strong> — ou seja, a um carbono que faz parte de uma dupla ligação C=C que <em>não</em> seja de anel benzênico.
+  </div>
+
+  <ul class="clean">
+    <li><strong>Mesma nomenclatura dos álcoois</strong> (terminação OL)</li>
+    <li><strong>São instáveis</strong> em solução aquosa</li>
+    <li>Se transformam por <strong>tautomeria</strong> em aldeídos ou cetonas</li>
+  </ul>
+
+  <h3>Classificação dos enóis</h3>
+  <table>
+    <tr><th>Tipo</th><th>Característica</th><th>Exemplo</th><th>Vira o quê?</th></tr>
+    <tr><td><strong>Enol primário</strong></td><td>OH em Csp² da extremidade (C primário insaturado)</td><td>H₃C–CH=CH–OH (Prop-1-en-1-ol)</td><td>Aldeído (propanal)</td></tr>
+    <tr><td><strong>Enol secundário</strong></td><td>OH em Csp² interno (C secundário insaturado)</td><td>H₃C–C(OH)=CH₂ (Prop-1-en-2-ol)</td><td>Cetona (propanona)</td></tr>
+  </table>
+
+  <h3>O que é TAUTOMERIA?</h3>
+  <div class="def-box">
+    <strong>Definição</strong>
+    Tautomeria é um caso especial de <strong>isomeria funcional dinâmica</strong>: dois compostos com a <em>mesma fórmula molecular</em> mas funções químicas diferentes coexistem em <strong>equilíbrio dinâmico</strong> em solução aquosa. Ocorre por <strong>migração de um átomo de H e de um par de elétrons</strong>.
+  </div>
+
+  <h4>Tipos de tautomeria — Os dois únicos!</h4>
+
+  <div class="two-col">
+    <div class="col-card">
+      <h4>📐 Tautomeria Aldo-Enólica</h4>
+      <p>Equilíbrio entre <strong>aldeído</strong> e <strong>enol primário</strong>.</p>
+      <div class="reaction">H₃C–CH=CH–OH &nbsp;⇌&nbsp; H₃C–CH₂–CHO</div>
+      <p><em>Enol primário ⇌ Aldeído</em></p>
+      <p>O equilíbrio fica <strong>deslocado para o aldeído</strong> (mais estável).</p>
+    </div>
+    <div class="col-card">
+      <h4>📐 Tautomeria Ceto-Enólica</h4>
+      <p>Equilíbrio entre <strong>cetona</strong> e <strong>enol secundário</strong>.</p>
+      <div class="reaction">H₂C=C(OH)–CH₃ &nbsp;⇌&nbsp; H₃C–CO–CH₃</div>
+      <p><em>Enol secundário ⇌ Cetona (propanona)</em></p>
+      <p>O equilíbrio fica <strong>deslocado para a cetona</strong> (mais estável).</p>
+    </div>
+  </div>
+
+  <h3>Esquema visual do mecanismo</h3>
+  <div class="diagram">
+   ENOL                                        ALDEÍDO / CETONA
+  
+   H                                              ‖
+    \                                             O
+     C=C--O--H      ⇌  migração de H, e⁻    H--C--C
+    /                                            |
+   R                                             R
+  
+   (instável)         tautomeria              (estável)
+  </div>
+
+  <div class="tip-box">
+    <strong>Por que o enol é instável?</strong>
+    Porque o oxigênio (muito eletronegativo) "prefere" estar ligado a um carbono saturado por dupla (C=O da carbonila), em vez de ter o H "solto" e a dupla no C=C. A energia da forma carbonílica é menor — daí o equilíbrio se desloca para ela.
+  </div>
+
+  <h3>Outros exemplos do caderno</h3>
+  <div class="formula">Ciclohexanona &nbsp;⇌&nbsp; Ciclohex-1-en-1-ol &nbsp;(enol secundário cíclico)</div>
+  <div class="formula">Pent-1-en-3-in-2-ol &nbsp;→&nbsp; tautomeria com a cetona correspondente</div>
+
+  <div class="warn-box">
+    <strong>Pegadinha de prova</strong>
+    "Toda dupla C=C com OH no carbono é enol?" — <strong>NÃO!</strong> Se o carbono Csp² for aromático (do benzeno), trata-se de <strong>FENOL</strong>, e este é estável! O enol exige Csp² <em>não aromático</em>.
+  </div>
+
+  <div class="videos-block">
+    <h4>Vídeos recomendados</h4>
+    <p class="video-intro">Para dominar tautomeria — assunto que cai muito em FUVEST, UNICAMP e ENEM:</p>
+    <div class="video-btns">
+      <a class="video-btn" href="https://www.youtube.com/watch?v=upckw2g26Fo" target="_blank" rel="noopener">Tautomeria Aldo e Ceto-Enólica — Prof. Totti</a>
+      <a class="video-btn" href="https://www.youtube.com/watch?v=LREWrRdXKK8" target="_blank" rel="noopener">Tautomeria — Animação 2D</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SEÇÃO 4: ÁCIDOS CARBOXÍLICOS E ÉSTERES ====================== -->
+<section id="sec4">
+  <h2 class="section-title"><span class="num">4</span>Funções Carboxiladas — Ácidos Carboxílicos e Ésteres</h2>
+  <p class="section-subtitle">Os dois "irmãos" que mais aparecem no vestibular — base de tudo que vem depois (ácidos graxos, lipídeos, biodiesel).</p>
+
+  <h3>Ácido Carboxílico</h3>
+  <div class="def-box">
+    <strong>Definição</strong>
+    Possui <strong>ao menos um grupo carboxila (–COOH)</strong> na cadeia carbônica. O grupo é formado por uma carbonila (C=O) <em>ligada a uma hidroxila (–OH)</em> — esse OH é <strong>ionizável</strong>, e é por isso que essa função tem caráter ácido.
+  </div>
+  <div class="formula">Grupo funcional: &nbsp;–COOH &nbsp;ou&nbsp; –C(=O)–OH &nbsp;(O–H ionizável)</div>
+
+  <h3>Éster</h3>
+  <div class="def-box">
+    <strong>Definição</strong>
+    Composto obtido quando substituímos o <strong>H⁺ ionizável do ácido carboxílico por uma cadeia carbônica</strong> (radical orgânico). É essencialmente um ácido carboxílico em que o H foi trocado por outro grupo R'.
+  </div>
+  <div class="formula">Grupo funcional: &nbsp;–COO–R' &nbsp;ou&nbsp; –C(=O)–O–R'</div>
+
+  <h3>Comparação direta — Nomenclatura</h3>
+  <table>
+    <tr><th>Tipo</th><th>Ácido Carboxílico</th><th>Éster</th></tr>
+    <tr><td><strong>IUPAC</strong></td><td>Ácido _____<span class="hl-acc">OICO</span> (regras IUPAC comuns)</td><td>_____<span class="hl-acc">OATO</span> de _____ <span class="hl-acc">A</span> (sufixo da ramificação ligada ao heteroátomo)</td></tr>
+    <tr><td><strong>Usual</strong></td><td>Nomes históricos<br>→ Ácido fórmico<br>→ Ácido acético<br>→ Ácido benzóico</td><td>Derivados dos nomes usuais dos ácidos<br>→ Formiato de _____<br>→ Acetato de _____<br>→ Benzoato de _____</td></tr>
+  </table>
+
+  <h3>Tradução dos nomes usuais</h3>
+  <table>
+    <tr><th>Ácido (IUPAC)</th><th>Ácido (usual)</th><th>Éster derivado (usual)</th></tr>
+    <tr><td>Ácido metanoico</td><td>Ácido fórmico</td><td>Formiato</td></tr>
+    <tr><td>Ácido etanoico</td><td>Ácido acético</td><td>Acetato</td></tr>
+    <tr><td>Ácido fenilmetanoico</td><td>Ácido benzóico</td><td>Benzoato</td></tr>
+  </table>
+
+  <h3>Exemplos do caderno</h3>
+  <table>
+    <tr><th>Letra</th><th>Estrutura</th><th>IUPAC</th><th>Usual</th></tr>
+    <tr><td>A</td><td>HC(=O)–OH</td><td>Ácido metanoico</td><td>Ácido fórmico</td></tr>
+    <tr><td>B</td><td>H₃C–COOH</td><td>Ácido etanoico</td><td>Ácido acético</td></tr>
+    <tr><td>C</td><td>C₆H₅–COOH</td><td>Ácido fenilmetanoico</td><td>Ácido benzóico</td></tr>
+    <tr><td>D</td><td>CH₂=CH–CH₂–COOH</td><td>Ácido but-3-enoico</td><td>—</td></tr>
+    <tr><td>E</td><td>H₃C–COO–CH₃</td><td>Etanoato de metila</td><td>Acetato de metila</td></tr>
+    <tr><td>F</td><td>C₆H₅–COO–CH=CH₂</td><td>Fenilmetanoato de vinila</td><td>Benzoato de vinila</td></tr>
+    <tr><td>G</td><td>HC(=O)–O–CH₂–CH(CH₃)₂</td><td>Metanoato de isobutila</td><td>Formiato de isobutila</td></tr>
+  </table>
+
+  <h3>Principais características</h3>
+
+  <h4>Ácido acético — o exemplo cotidiano</h4>
+  <ul class="clean">
+    <li><strong>Vinho azedo</strong> — quando o etanol do vinho sofre <strong>oxidação</strong>, vira ácido acético</li>
+    <li><strong>Vinagre</strong> — é uma <strong>solução aquosa</strong> de ácido acético (cerca de 4–6%)</li>
+  </ul>
+
+  <div class="tip-box">
+    <strong>Ésteres = aromas e sabores!</strong>
+    Os ésteres de cadeia curta são responsáveis por aromas de frutas e essências artificiais. Acetato de etila → cheiro de removedor; butanoato de etila → cheiro de abacaxi; pentanoato de pentila → cheiro de maçã. Por isso a indústria de alimentos e cosméticos os usa massivamente.
+  </div>
+
+  <h4>Ácidos carboxílicos são ÁCIDOS FRACOS</h4>
+  <p>Apresentam grau de ionização (α) menor que 5%. Isso é importante porque eles participam de dois equilíbrios distintos:</p>
+  <ul class="bullet">
+    <li><strong>I — Ionização parcial</strong> em água</li>
+    <li><strong>II — Neutralização completa</strong> com base forte (formando sal)</li>
+  </ul>
+
+  <div class="complement">
+    <strong>Complemento para melhor compreensão:</strong>
+    Os ácidos carboxílicos são fracos porque a base conjugada (carboxilato R–COO⁻) tem o oxigênio negativo estabilizado por ressonância, MAS essa estabilização não é forte o bastante para que o ácido se ionize totalmente — daí α &lt; 5%. Compare com HCl (α ≈ 100%, ácido forte) ou H₂SO₄.
+  </div>
+</section>
+
+<!-- ====================== SEÇÃO 5: REAÇÕES DE ÁCIDOS CARBOXÍLICOS ====================== -->
+<section id="sec5">
+  <h2 class="section-title"><span class="num">5</span>Reações dos Ácidos Carboxílicos</h2>
+  <p class="section-subtitle">Quatro tipos de reação fundamentais — todas com forte presença no vestibular.</p>
+
+  <h3>1️⃣ Ionização (em água)</h3>
+  <p>O ácido carboxílico libera o H⁺ ionizável formando o íon <strong>carboxilato</strong>:</p>
+  <div class="reaction">R–COOH &nbsp;+&nbsp; H₂O &nbsp;⇌&nbsp; R–COO⁻ &nbsp;+&nbsp; H₃O⁺</div>
+  <div class="formula">Ex.: ácido butanoico &nbsp;⇌&nbsp; butanoato &nbsp;+&nbsp; H⁺</div>
+
+  <h3>2️⃣ Neutralização (com base)</h3>
+  <p>O ácido reage com base, formando <strong>sal orgânico + água</strong>:</p>
+  <div class="reaction">R–COOH &nbsp;+&nbsp; Base &nbsp;→&nbsp; Sal orgânico &nbsp;+&nbsp; H₂O</div>
+
+  <h4>Exemplos do caderno</h4>
+  <div class="reaction">H₃C–COOH &nbsp;+&nbsp; NaOH &nbsp;→&nbsp; H₃C–COO⁻Na⁺ &nbsp;+&nbsp; H₂O<br><em>(ácido acético + hidróxido de sódio → acetato de sódio + água)</em></div>
+  <div class="reaction">H₃C–COOH &nbsp;+&nbsp; KOH &nbsp;→&nbsp; H₃C–COO⁻K⁺ &nbsp;+&nbsp; H₂O<br><em>(ácido etenoico/acético + KOH → etanoato/acetato de potássio + água)</em></div>
+  <div class="reaction">(CH₃)₂CH–CH₂–COOH &nbsp;+&nbsp; NaOH &nbsp;→&nbsp; (CH₃)₂CH–CH₂–COO⁻Na⁺ &nbsp;+&nbsp; H₂O<br><em>(ácido 3-metil butanoico + NaOH → 3-metil butanoato de sódio + água)</em></div>
+
+  <h3>3️⃣ Esterificação (a estrela!)</h3>
+  <div class="def-box">
+    <strong>Reação de Esterificação</strong>
+    Ácido carboxílico + Álcool &nbsp;⇌&nbsp; Éster + Água. É uma reação <strong>reversível</strong> (equilíbrio dinâmico), catalisada por ácido (H₂SO₄ concentrado).
+  </div>
+  <div class="reaction">R–COOH &nbsp;+&nbsp; R'–OH &nbsp;⇌&nbsp; R–COO–R' &nbsp;+&nbsp; H₂O</div>
+
+  <h4>Mecanismo simplificado</h4>
+  <p>O <strong>OH do ácido</strong> e o <strong>H do álcool</strong> saem juntos como água. O oxigênio do álcool fica ligado ao carbono do ácido. Isso é importante para entender que reação inversa (hidrólise do éster) reverte o processo.</p>
+
+  <h4>Exemplo do caderno</h4>
+  <div class="reaction">H₃C–COOH &nbsp;+&nbsp; (CH₃)₂CH–OH &nbsp;⇌&nbsp; H₃C–COO–CH(CH₃)₂ &nbsp;+&nbsp; H₂O<br><em>ácido acético (etanoico) + álcool isopropílico (propan-2-ol) ⇌ acetato de isopropila + água</em></div>
+
+  <div class="warn-box">
+    <strong>Pegadinha: De onde sai a água?</strong>
+    Cuidado! O OH que sai vem do <strong>ácido</strong>, e o H que sai vem do <strong>álcool</strong>. Há experimentos com oxigênio radioativo (¹⁸O) que provam isso. Vestibulares cobram esse mecanismo!
+  </div>
+
+  <h3>4️⃣ Descarboxilação</h3>
+  <div class="def-box">
+    <strong>Descarboxilação</strong>
+    Reação que <strong>retira a carboxila (–COOH)</strong> do ácido, liberando CO₂. Requer catalisador.
+  </div>
+  <div class="reaction">R–COOH &nbsp;<u>catalisador</u>&nbsp; R–H &nbsp;+&nbsp; CO₂</div>
+  <p>Exemplo do caderno (ácido benzóico):</p>
+  <div class="reaction">C₆H₅–COOH &nbsp;<u>catalisador</u>&nbsp; C₆H₆ (benzeno) &nbsp;+&nbsp; CO₂</div>
+
+  <div class="videos-block">
+    <h4>Vídeo recomendado</h4>
+    <p class="video-intro">Para se aprofundar em ácidos carboxílicos e suas reações:</p>
+    <div class="video-btns">
+      <a class="video-btn" href="https://www.youtube.com/watch?v=vvIDi3bN9cM" target="_blank" rel="noopener">Ácidos Carboxílicos — Khan Academy</a>
+      <a class="video-btn" href="https://www.youtube.com/watch?v=EolCeulDLTg" target="_blank" rel="noopener">Descarboxilação — Khan Academy</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SEÇÃO 6: ÁCIDOS GRAXOS ====================== -->
+<section id="sec6">
+  <h2 class="section-title"><span class="num">6</span>Ácidos Graxos</h2>
+  <p class="section-subtitle">Os "tijolos" dos lipídeos. Sem entender isso, não se entende biodiesel, sabão, óleo nem manteiga.</p>
+
+  <h3>Definição</h3>
+  <div class="def-box">
+    <strong>Ácidos Graxos</strong>
+    São <strong>ácidos carboxílicos de cadeia longa</strong>, com <strong>número de carbonos C ≥ 12</strong>. São os componentes principais de óleos, gorduras e lipídeos em geral.
+  </div>
+
+  <h3>Atualização IUPAC — Prefixos para cadeias longas (10 a 20 carbonos)</h3>
+  <p>Como ácidos graxos têm cadeias longas, é essencial conhecer os prefixos IUPAC modernos:</p>
+  <table>
+    <tr><th>Nº de Carbonos</th><th>Prefixo IUPAC</th><th>Nº de Carbonos</th><th>Prefixo IUPAC</th></tr>
+    <tr><td>10 C</td><td><strong>DEC</strong></td><td>16 C</td><td><strong>HEXADEC</strong></td></tr>
+    <tr><td>11 C</td><td><strong>UNDEC</strong></td><td>17 C</td><td><strong>HEPTADEC</strong></td></tr>
+    <tr><td>12 C</td><td><strong>DODEC</strong></td><td>18 C</td><td><strong>OCTADEC</strong></td></tr>
+    <tr><td>13 C</td><td><strong>TRIDEC</strong></td><td>19 C</td><td><strong>NONADEC</strong></td></tr>
+    <tr><td>14 C</td><td><strong>TETRADEC</strong></td><td>20 C</td><td><strong>EICOS</strong></td></tr>
+    <tr><td>15 C</td><td><strong>PENTADEC</strong></td><td>—</td><td>—</td></tr>
+  </table>
+
+  <div class="tip-box">
+    <strong>Memorização rápida</strong>
+    Use a sequência: <strong>DEC</strong> (10) → <strong>UN-DEC</strong> (11, "um + dec") → <strong>DO-DEC</strong> (12, "dois + dec") → <strong>TRI-DEC</strong> (13) ... até <strong>NONA-DEC</strong> (19). Pulando direto para <strong>EICOS</strong> (20). Daí pra cima vai HENEICOS (21), DOCOS (22) etc., mas isso já é raro em vestibular.
+  </div>
+
+  <h3>Como identificar Saturado vs. Insaturado pela fórmula molecular</h3>
+  <p>Para um <strong>ácido carboxílico saturado</strong> com n carbonos, a fórmula geral é:</p>
+  <div class="formula">C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub> &nbsp;(número de H = exatamente o dobro do número de C)</div>
+  <p>Se o número de H for <strong>menor que o dobro</strong> do número de C, há <strong>insaturações</strong> (ligações duplas C=C).</p>
+
+  <h4>Exemplos do caderno</h4>
+  <div class="two-col">
+    <div class="col-card">
+      <h4>C₁₆H₃₂O₂ — SATURADO</h4>
+      <p>16 carbonos, 32 hidrogênios = dobro. <strong>Saturado!</strong></p>
+      <p>Nome: <strong>ácido hexadecanóico</strong> (= ácido palmítico)</p>
+    </div>
+    <div class="col-card">
+      <h4>C₁₆H₃₀O₂ — INSATURADO</h4>
+      <p>16 carbonos, 30 hidrogênios &lt; dobro. <strong>Insaturado!</strong> (1 ligação dupla)</p>
+      <p>Nome: <strong>ácido hexadec-14-enóico</strong></p>
+    </div>
+  </div>
+
+  <h3>Representação em zig-zag (fórmula condensada)</h3>
+  <div class="diagram">
+   SATURADO  C16H32O2
+   
+   ─/\─/\─/\─/\─/\─/\─/\─C(=O)─OH
+   
+   "Se repete um carbono sp³ 14 vezes" depois do COOH
+  </div>
+
+  <h3>Por que isso importa? Saturado vs. Insaturado</h3>
+  <table>
+    <tr><th>Característica</th><th>Saturado (Gordura)</th><th>Insaturado (Óleo)</th></tr>
+    <tr><td>Tipo de cadeia</td><td>Apenas ligações simples (C–C)</td><td>Possui ao menos uma dupla (C=C)</td></tr>
+    <tr><td>Empacotamento molecular</td><td><span class="hl-pri">Alto</span> — cadeias retas se "empilham" bem</td><td><span class="hl-red">Baixo</span> — duplas C=C criam "dobras" na cadeia</td></tr>
+    <tr><td>Forças Intermoleculares (FIMs)</td><td><span class="hl-pri">↑ Maiores</span></td><td><span class="hl-red">↓ Menores</span></td></tr>
+    <tr><td>Temperatura de Fusão (TF)</td><td><span class="hl-pri">↑ Mais alta</span></td><td><span class="hl-red">↓ Mais baixa</span></td></tr>
+    <tr><td>Estado físico a 25°C</td><td><strong>SÓLIDO</strong> (gordura)</td><td><strong>LÍQUIDO</strong> (óleo)</td></tr>
+    <tr><td>Origem comum</td><td>Animal (banha, manteiga)</td><td>Vegetal (azeite, óleo de soja)</td></tr>
+  </table>
+
+  <div class="diagram">
+   GORDURA / ÓLEO
+   ──────────────
+   
+        Gordura ───── Óleo
+           │            │
+         SATURADO    INSATURADO
+           │            │
+         ↑ FIMs       ↓ FIMs
+         ↑ TF         ↓ TF
+           │            │
+         SÓLIDO       LÍQUIDO
+  </div>
+
+  <div class="warn-box">
+    <strong>Pegadinha clássica de ENEM</strong>
+    "Por que a margarina é sólida e o óleo de soja é líquido, se ambos vêm de planta?" Resposta: a <strong>margarina passa por hidrogenação</strong> — as duplas C=C são saturadas com H₂, tornando-a sólida. <strong>Cuidado:</strong> essa hidrogenação gera <strong>gorduras trans</strong>, que são prejudiciais à saúde cardiovascular.
+  </div>
+</section>
+
+<!-- ====================== SEÇÃO 7: LIPÍDEOS E TRIGLICERÍDEOS ====================== -->
+<section id="sec7">
+  <h2 class="section-title"><span class="num">7</span>Lipídeos e Triglicerídeos</h2>
+  <p class="section-subtitle">A "molécula-estrela" dos óleos, gorduras e do biodiesel.</p>
+
+  <h3>O que é um triglicerídeo (triacilglicerol)?</h3>
+  <div class="def-box">
+    <strong>Triglicerídeo = lipídeo</strong>
+    É a molécula formada pela <strong>esterificação tripla</strong> entre <strong>1 molécula de glicerol</strong> (um triálcool) e <strong>3 moléculas de ácidos graxos</strong>. Resultado: um triéster do glicerol. É a forma como o organismo armazena energia (gordura corporal) e como vegetais armazenam reservas (óleos).
+  </div>
+
+  <h3>O que é o glicerol?</h3>
+  <p>O <strong>glicerol</strong> (ou glicerina, propan-1,2,3-triol) é um álcool com 3 hidroxilas:</p>
+  <div class="formula">
+   HO–CH₂<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;|<br>
+   HO–CH<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;|<br>
+   HO–CH₂
+  </div>
+  <p>Fórmula molecular: <strong>C₃H₈O₃</strong>. Massa molar: <strong>92 g/mol</strong>.</p>
+
+  <h3>Reação de formação do triglicerídeo</h3>
+  <div class="reaction">3 Ácidos Graxos &nbsp;+&nbsp; 1 Glicerol &nbsp;→&nbsp; 1 Triglicerídeo &nbsp;+&nbsp; 3 H₂O</div>
+  <p>É uma <strong>esterificação tripla</strong>. Cada um dos 3 OH do glicerol reage com um –COOH de um ácido graxo, formando um éster (e liberando água em cada uma das 3 ligações).</p>
+
+  <h4>Estrutura genérica do triglicerídeo</h4>
+  <div class="formula">
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;O<br>
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;‖<br>
+   H₂C–O–C–R₁<br>
+   &nbsp;|<br>
+   HC–O–C(=O)–R₂<br>
+   &nbsp;|<br>
+   H₂C–O–C(=O)–R₃
+  </div>
+
+  <p>Onde R₁, R₂, R₃ são as cadeias longas dos ácidos graxos. Cada ligação <span class="hl-pri">C–O–C(=O)</span> é uma ligação <strong>éster</strong>.</p>
+
+  <div class="diagram">
+   FUNÇÕES PRESENTES NO TRIGLICERÍDEO:
+   
+   ─ Glicerol  → função álcool   (esterificado)
+   ─ Ácidos graxos → função ácido carboxílico (esterificado)
+   ─ Triglicerídeo → função éster (3 ligações éster)
+  </div>
+
+  <h3>Classificação dos triglicerídeos</h3>
+  <table>
+    <tr><th>Tipo</th><th>Composição</th><th>Estado físico</th></tr>
+    <tr><td><strong>Gordura</strong></td><td>Triglicerídeo com cadeias <strong>saturadas</strong> predominantes</td><td>Sólida em temperatura ambiente</td></tr>
+    <tr><td><strong>Óleo</strong></td><td>Triglicerídeo com cadeias <strong>insaturadas</strong> predominantes</td><td>Líquido em temperatura ambiente</td></tr>
+  </table>
+
+  <h3>Funções biológicas dos lipídeos</h3>
+  <ul class="clean">
+    <li><strong>Reserva energética</strong> — 9 kcal/g (mais que o dobro de carboidratos)</li>
+    <li><strong>Isolante térmico</strong> — tecido adiposo</li>
+    <li><strong>Componente de membranas celulares</strong> — fosfolipídeos formam a bicamada</li>
+    <li><strong>Precursor de hormônios</strong> — esteroides (testosterona, estrogênio)</li>
+    <li><strong>Transporte de vitaminas lipossolúveis</strong> (A, D, E, K)</li>
+  </ul>
+</section>
+
+<!-- ====================== SEÇÃO 8: REAÇÕES DE TRIGLICERÍDEOS ====================== -->
+<section id="sec8">
+  <h2 class="section-title"><span class="num">8</span>Reações dos Triglicerídeos</h2>
+  <p class="section-subtitle">Hidrólise, saponificação, transesterificação, hidrogenação — as 4 reações mais cobradas em vestibular.</p>
+
+  <h3>Visão geral das hidrólises de ÉSTER</h3>
+  <p>Antes de ir aos triglicerídeos especificamente, vamos entender as duas formas de hidrólise de um éster qualquer:</p>
+
+  <h4>I — Hidrólise ÁCIDA (catalisada por H⁺)</h4>
+  <div class="reaction">Éster &nbsp;+&nbsp; H₂O &nbsp;⇌&nbsp; Ácido Carboxílico &nbsp;+&nbsp; Álcool</div>
+  <p>É a <strong>reação inversa da esterificação</strong>! Equilíbrio reversível.</p>
+
+  <h4>II — Hidrólise BÁSICA / Alcalina</h4>
+  <p>Pode ser pensada em duas etapas:</p>
+  <div class="reaction">
+   1) Éster + H₂O → Ácido Carb. + Álcool<br>
+   2) Ácido Carb. + Base → Sal de Ác. Carb. + H₂O<br>
+   ─────────────────────────────────<br>
+   <strong>Reação global: Éster + Base → Sal de Ác. Carb. + Álcool</strong>
+  </div>
+
+  <h4>Exemplos do caderno</h4>
+  <div class="two-col">
+    <div class="col-card">
+      <h4>Hidrólise Ácida</h4>
+      <div class="reaction">Propanoato de etila + H₂O ⇌<br>ácido propanoico + etanol</div>
+    </div>
+    <div class="col-card">
+      <h4>Hidrólise Básica</h4>
+      <div class="reaction">Propanoato de etila + NaOH →<br>propanoato de sódio + etanol</div>
+    </div>
+  </div>
+
+  <h3>Particularmente... TRIGLICERÍDEOS</h3>
+
+  <h4>I) Hidrólise ácida de triglicerídeo</h4>
+  <div class="reaction">Triglicerídeo &nbsp;+&nbsp; 3 H₂O &nbsp;<u>H⁺</u>&nbsp; 3 Ácidos Graxos &nbsp;+&nbsp; Glicerol</div>
+
+  <h4>II) Hidrólise básica/alcalina — SAPONIFICAÇÃO ⭐</h4>
+  <div class="def-box">
+    <strong>Reação de Saponificação</strong>
+    Hidrólise alcalina de triglicerídeos (gorduras ou óleos) com <strong>base forte</strong> (NaOH ou KOH), produzindo <strong>sabão</strong> (sal de ácido graxo) + <strong>glicerol</strong>.
+  </div>
+  <div class="reaction">Triglicerídeo &nbsp;+&nbsp; 3 NaOH &nbsp;→&nbsp; 3 Sais de Ácido Graxo (SABÃO) &nbsp;+&nbsp; Glicerol</div>
+
+  <p>Exemplo concreto com ácido palmítico (cadeia C₁₆):</p>
+  <div class="formula">
+   H₂C–O–CO–(CH₂)₁₄–CH₃<br>
+   &nbsp;|<br>
+   HC–O–CO–(CH₂)₁₄–CH₃ + 3 KOH &nbsp;→&nbsp; 3 K⁺ ⁻O–CO–(CH₂)₁₄–CH₃ + glicerol<br>
+   &nbsp;|<br>
+   H₂C–O–CO–(CH₂)₁₄–CH₃<br>
+  </div>
+
+  <div class="tip-box">
+    <strong>Origem do nome SAPONIFICAÇÃO</strong>
+    Do latim <em>sapo, saponis</em> = sabão. É literalmente "fazer sabão". Já praticada na Antiguidade misturando cinzas (que contêm carbonato de potássio, K₂CO₃) com gordura animal. As cinzas geram meio alcalino que hidrolisa a gordura → sabão.
+  </div>
+
+  <h3>4️⃣ Transesterificação / Alcoólise ⭐⭐</h3>
+  <div class="def-box">
+    <strong>Transesterificação</strong>
+    Reação entre um <strong>éster e um álcool</strong>, em equilíbrio, produzindo um <strong>novo éster e um novo álcool</strong>. Praticamente, "troca-se" o álcool ligado ao éster.
+  </div>
+  <div class="reaction">Éster(1) &nbsp;+&nbsp; Álcool(1) &nbsp;⇌&nbsp; Éster(2) &nbsp;+&nbsp; Álcool(2)</div>
+
+  <h4>APLICAÇÃO: Produção de BIODIESEL</h4>
+  <p>A transesterificação de triglicerídeos é a base da produção industrial de biodiesel:</p>
+  <div class="reaction">Triglicerídeo &nbsp;+&nbsp; 3 CH₃OH (metanol) &nbsp;<u>H⁺ ou OH⁻ catalisador</u>&nbsp; 3 Ésteres metílicos (BIODIESEL) &nbsp;+&nbsp; Glicerol</div>
+
+  <div class="complement">
+    <strong>Complemento para melhor compreensão:</strong>
+    O biodiesel é uma <strong>mistura de ésteres metílicos (ou etílicos) de ácidos graxos</strong>. No Brasil, é comum usar etanol (rota etílica), gerando ésteres etílicos. A glicerina é um subproduto valioso (usado em cosméticos, indústria farmacêutica e até em explosivos como a trinitroglicerina/dinamite).
+  </div>
+
+  <h3>5️⃣ Descarboxilação (revisão aplicada)</h3>
+  <p>Reação que retira a carboxila (–COOH) de um ácido orgânico (ou de um sal de ácido), liberando CO₂. No caderno, o exemplo é com ácido benzóico:</p>
+  <div class="reaction">C₆H₅–COOH &nbsp;<u>catalisador</u>&nbsp; C₆H₆ (benzeno) &nbsp;+&nbsp; CO₂</div>
+
+  <h3>6️⃣ Hidrogenação</h3>
+  <div class="def-box">
+    <strong>Hidrogenação</strong>
+    Adição de <strong>H₂(g)</strong> às duplas ligações C=C de cadeias insaturadas, na presença de catalisador metálico (Ni, Pt, Pd) e aquecimento (Δ). Cada <strong>1 mol de H₂ "satura" 1 mol de dupla</strong>.
+  </div>
+  <div class="reaction">Triglicerídeo insaturado &nbsp;+&nbsp; n H₂ &nbsp;<u>catalisador, Δ</u>&nbsp; Triglicerídeo saturado</div>
+  <p>Onde <strong>n = nº de duplas C=C do triglicerídeo</strong>.</p>
+
+  <h4>Aplicação industrial: Margarina</h4>
+  <p>O óleo vegetal (insaturado, líquido) é hidrogenado parcialmente para virar margarina (saturada, sólida ou pastosa). Isso aumenta a vida útil e dá consistência. <strong>Efeito colateral:</strong> formam-se gorduras <em>trans</em>, que aumentam o LDL e risco cardiovascular.</p>
+
+  <div class="warn-box">
+    <strong>Resumo das 4 reações principais de triglicerídeo</strong>
+    <table style="margin-top:10px">
+      <tr><th>Reação</th><th>Reagente</th><th>Produtos</th></tr>
+      <tr><td>Hidrólise ácida</td><td>H₂O (H⁺)</td><td>Glicerol + 3 ácidos graxos</td></tr>
+      <tr><td>Saponificação</td><td>NaOH ou KOH</td><td>Glicerol + 3 sabões (sais de ác. graxo)</td></tr>
+      <tr><td>Transesterificação</td><td>Álcool (R'OH)</td><td>Glicerol + 3 ésteres (BIODIESEL)</td></tr>
+      <tr><td>Hidrogenação</td><td>H₂ (cat., Δ)</td><td>Triglicerídeo saturado (gordura)</td></tr>
+    </table>
+  </div>
+
+  <div class="videos-block">
+    <h4>Vídeo recomendado</h4>
+    <p class="video-intro">Revisão de funções orgânicas em exercícios — prof. Marcelão:</p>
+    <div class="video-btns">
+      <a class="video-btn" href="https://www.youtube.com/watch?v=UPHZckCQRbE" target="_blank" rel="noopener">Revisão Funções Orgânicas — Prof. Marcelão</a>
+      <a class="video-btn" href="https://www.youtube.com/watch?v=zRggv75T7B4" target="_blank" rel="noopener">Funções Orgânicas — Prof. Ferretto</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SEÇÃO 9: SABÕES, DETERGENTES, MICELAS ====================== -->
+<section id="sec9">
+  <h2 class="section-title"><span class="num">9</span>Sabões, Detergentes e Micelas</h2>
+  <p class="section-subtitle">Aplicação prática da química — limpeza, biodegradabilidade, ENEM ama!</p>
+
+  <h3>Estrutura do sabão</h3>
+  <p>Um <strong>sabão</strong> é um <strong>sal de ácido graxo</strong> (R–COO⁻ Na⁺ ou K⁺), com cadeia longa (≥ 12 C). Possui <strong>duas regiões com propriedades opostas</strong>:</p>
+
+  <div class="diagram">
+   ESTRUTURA DO SABÃO (caráter ANFIFÍLICO)
+   
+   ════════════════════════════════════════════•⁻ Na⁺
+   
+   ╰─────── parte APOLAR (cauda) ──────╯  ╰── parte POLAR ──╯
+        afinidade com gordura (hidrofóbica)    afinidade com água (hidrofílica)
+  </div>
+
+  <div class="def-box">
+    <strong>Composto anfifílico (ou anfipático)</strong>
+    Possui uma parte <strong>hidrofílica</strong> (atraída pela água, polar/iônica) e uma parte <strong>hidrofóbica</strong> (repelida pela água, apolar). É essa dupla afinidade que torna o sabão capaz de "carregar" gordura para a água.
+  </div>
+
+  <h3>Formação de MICELAS</h3>
+  <p>Quando o sabão é colocado em água com gordura, as moléculas se organizam em pequenas esferas chamadas <strong>micelas</strong>:</p>
+  <ul class="clean">
+    <li>As <strong>caudas apolares</strong> ficam voltadas para o <strong>centro</strong>, "agarrando" as gotículas de gordura</li>
+    <li>As <strong>cabeças polares</strong> ficam voltadas para <strong>fora</strong>, em contato com a água</li>
+    <li>Assim, a gordura fica "presa" dentro da micela e pode ser arrastada pela água</li>
+  </ul>
+
+  <div class="diagram">
+   MICELA EM ÁGUA
+   
+                        💧 H₂O 💧
+              ─•                    •─
+            •─                          ─•      • = cabeça polar
+        •─    ╲╲                      ╱╱   ─•   ─ = cauda apolar
+       │      ╲╲ ╲╲ G O R D U R A ╱╱ ╱╱      │
+       │       ╲╲ ╲╲             ╱╱ ╱╱       │
+        •─      ╲╲ ╲╲           ╱╱ ╱╱     ─•
+            •─    ╲╲ ╲╲       ╱╱ ╱╱    ─•
+              •─                       ─•
+                        💧 H₂O 💧
+  </div>
+
+  <h3>Sabão vs. Detergente</h3>
+  <table>
+    <tr><th>Característica</th><th>Sabão</th><th>Detergente</th></tr>
+    <tr><td>Origem da cabeça polar</td><td>Sal de <strong>ácido carboxílico</strong> (–COO⁻)</td><td>Sal de <strong>ácido sulfônico</strong> (–SO₃⁻)</td></tr>
+    <tr><td>Origem da cauda apolar</td><td>Cadeia carbônica longa de ácido graxo</td><td>Cadeia carbônica longa (pode ser ramificada)</td></tr>
+    <tr><td>Em água dura (Ca²⁺, Mg²⁺)</td><td>Precipita ("não espuma")</td><td>Continua eficaz</td></tr>
+    <tr><td>Biodegradabilidade</td><td>Alta (cadeia linear)</td><td>Variável (pode ser baixa em ramificadas)</td></tr>
+  </table>
+
+  <p>Ambos são <strong>tensoativos (surfactantes)</strong> — reduzem a tensão superficial da água, facilitando a limpeza.</p>
+
+  <div class="warn-box">
+    <strong>Pegadinha de prova (UF-PE)</strong>
+    A "parte apolar" do sabão tem afinidade com <strong>GORDURA</strong> (semelhante dissolve semelhante!), <strong>NÃO</strong> com água. A "parte polar" tem afinidade com a <strong>ÁGUA</strong>. Confundir isso é erro garantido!
+  </div>
+
+  <h3>Fosfolipídeos e Lipossomos (ENEM 2012)</h3>
+  <p>Os <strong>fosfolipídeos</strong> são moléculas com a mesma natureza <strong>anfifílica</strong> do sabão (uma parte polar — o grupo fosfato — e duas caudas apolares — cadeias de ácidos graxos). Quando colocados em água, se organizam espontaneamente em:</p>
+  <ul class="clean">
+    <li><strong>Bicamada lipídica</strong> — base da membrana celular</li>
+    <li><strong>Lipossomo</strong> — pequena esfera com bicamada, usada em medicamentos e cosméticos</li>
+  </ul>
+
+  <div class="diagram">
+   BICAMADA LIPÍDICA (membrana celular / lipossomo)
+   
+   meio aquoso  •●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●•
+                ││││││││││││││││││││││││││││││││││││
+                ││││││││││││││││││││││││││││││││││││  ← caudas apolares
+                ││││││││││││││││││││││││││││││││││││
+                ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●  ← cabeças polares (água)
+                ●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●
+                ││││││││││││││││││││││││││││││││││││  ← caudas apolares
+                ││││││││││││││││││││││││││││││││││││
+   meio aquoso  •●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●•
+  </div>
+</section>
+
+<!-- ====================== SEÇÃO 10: FUNÇÕES NITROGENADAS ====================== -->
+<section id="sec10">
+  <h2 class="section-title"><span class="num">10</span>Funções Nitrogenadas — Aminas e Amidas</h2>
+  <p class="section-subtitle">As principais funções com nitrogênio — proteínas, fármacos, polímeros e neurotransmissores nascem aqui.</p>
+
+  <h3>Visão geral</h3>
+  <p>As funções nitrogenadas contêm <strong>nitrogênio (N)</strong> em sua estrutura. As duas mais importantes para vestibular são <strong>amina</strong> e <strong>amida</strong>. Ambas <strong>derivam da amônia (NH₃)</strong>, mas têm propriedades muito diferentes!</p>
+
+  <h3>AMINA</h3>
+  <div class="def-box">
+    <strong>Amina</strong>
+    Substância orgânica formada quando substituímos os <strong>H da Amônia (NH₃)</strong> por cadeias carbônicas, <strong>mantendo as 3 ligações simples do N</strong>. Nota-se que o N continua sem ligação dupla, com seu par de elétrons livre.
+  </div>
+
+  <h4>Classificação das aminas</h4>
+  <p>Conforme quantos hidrogênios da amônia foram substituídos:</p>
+
+  <div class="diagram">
+   PARTINDO DA AMÔNIA  (NH₃)
+   
+   NH₃  ─(− 1 H, + CH₃)→  CH₃–NH₂            AMINA PRIMÁRIA
+   
+   NH₃  ─(− 2 H, + 2 R)→  CH₃–NH–CH₂CH₃     AMINA SECUNDÁRIA
+   
+   NH₃  ─(− 3 H, + 3 R)→  CH₃–N(CH₃)–CH₃    AMINA TERCIÁRIA
+                          (3 CH₃ ligados ao N)
+  </div>
+
+  <table>
+    <tr><th>Tipo</th><th>Hidrogênios no N</th><th>Carbonos ligados ao N</th><th>Exemplo</th></tr>
+    <tr><td><strong>Primária</strong></td><td>2</td><td>1</td><td>CH₃–NH₂ (metilamina)</td></tr>
+    <tr><td><strong>Secundária</strong></td><td>1</td><td>2</td><td>CH₃–NH–CH₂CH₃ (etil-metil-amina)</td></tr>
+    <tr><td><strong>Terciária</strong></td><td>0</td><td>3</td><td>(CH₃)₃N (trimetilamina)</td></tr>
+  </table>
+
+  <h4>Nomenclatura das aminas</h4>
+  <p>Há duas formas usuais (em vestibular brasileiro):</p>
+  <ul class="bullet">
+    <li><strong>Forma 1 (radicofuncional):</strong> nomes dos radicais em ordem alfabética + amina<br><em>Ex.: etilamina, metil-etil-amina, trimetilamina</em></li>
+    <li><strong>Forma 2 (IUPAC moderna):</strong> nome da cadeia + sufixo "-amina"<br><em>Ex.: etanamina (= etilamina), propan-2-amina</em></li>
+  </ul>
+
+  <h4>Caráter básico das aminas</h4>
+  <div class="tip-box">
+    <strong>Por que aminas são bases?</strong>
+    O par de elétrons livre no nitrogênio pode <strong>aceitar um próton (H⁺)</strong> da água ou de um ácido, formando o íon "amônio substituído" (R–NH₃⁺). Esse comportamento típico de Brønsted-Lowry é a definição de base. Por isso aminas têm <strong>pH &gt; 7</strong> em solução aquosa.
+  </div>
+
+  <h3>AMIDA</h3>
+  <div class="def-box">
+    <strong>Amida</strong>
+    Composto em que o nitrogênio está ligado <strong>diretamente a uma carbonila (C=O)</strong>. Estrutura geral: R–CO–NH₂ (ou com H substituídos por radicais). É como se você tivesse um ácido carboxílico em que o –OH foi substituído por –NH₂.
+  </div>
+  <div class="formula">Grupo funcional: &nbsp;–C(=O)–NH₂ &nbsp;ou&nbsp; –C(=O)–NHR &nbsp;ou&nbsp; –C(=O)–NR₂</div>
+
+  <h4>Nomenclatura das amidas</h4>
+  <p>Substitui-se a terminação "ico" do ácido por "amida":</p>
+  <ul class="clean">
+    <li>Ácido acético (etanoico) → <strong>acetamida (etanamida)</strong></li>
+    <li>Ácido benzóico → <strong>benzamida</strong></li>
+  </ul>
+
+  <h3>Diferenças cruciais Amina × Amida</h3>
+  <table>
+    <tr><th>Característica</th><th>Amina</th><th>Amida</th></tr>
+    <tr><td>Estrutura</td><td>R–NH₂ (N ligado a C de cadeia)</td><td>R–CO–NH₂ (N ligado à carbonila)</td></tr>
+    <tr><td>Caráter ácido/base</td><td><strong>Básica</strong> (par eletrônico livre disponível)</td><td><strong>Neutra</strong> (par eletrônico do N delocalizado pela ressonância com a carbonila)</td></tr>
+    <tr><td>Onde aparece</td><td>Aminoácidos, neurotransmissores, fármacos, corantes</td><td>Proteínas (ligação peptídica!), náilon, paracetamol, ureia</td></tr>
+  </table>
+
+  <div class="complement">
+    <strong>Complemento para melhor compreensão:</strong>
+    A <strong>ligação peptídica</strong> que une os aminoácidos das proteínas é uma ligação <strong>amida</strong>. Cada vez que dois aminoácidos se unem, perde-se uma molécula de água e forma-se uma ligação –CO–NH–. Por isso, entender amidas é entender o esqueleto de toda proteína do seu corpo!
+  </div>
+
+  <h3>Exemplos famosos no cotidiano</h3>
+  <table>
+    <tr><th>Composto</th><th>Função</th><th>Aplicação</th></tr>
+    <tr><td>Trimetilamina</td><td>Amina terciária</td><td>Cheiro de peixe podre</td></tr>
+    <tr><td>Putrescina, cadaverina</td><td>Diaminas</td><td>Decomposição de cadáveres</td></tr>
+    <tr><td>Anilina (C₆H₅–NH₂)</td><td>Amina aromática</td><td>Fabricação de corantes</td></tr>
+    <tr><td>Dopamina, serotonina</td><td>Aminas</td><td>Neurotransmissores</td></tr>
+    <tr><td>Adrenalina</td><td>Amina</td><td>Hormônio</td></tr>
+    <tr><td>Ureia (CO(NH₂)₂)</td><td>Diamida</td><td>Excreção de N; fertilizante</td></tr>
+    <tr><td>Paracetamol</td><td>Amida + fenol</td><td>Analgésico</td></tr>
+    <tr><td>Náilon</td><td>Poliamida</td><td>Fibras têxteis</td></tr>
+  </table>
+
+  <div class="videos-block">
+    <h4>Vídeos recomendados</h4>
+    <p class="video-intro">Para fixar funções nitrogenadas:</p>
+    <div class="video-btns">
+      <a class="video-btn" href="https://www.youtube.com/watch?v=0Zykkn3e9Dw" target="_blank" rel="noopener">Aminas e Amidas — Stoodi</a>
+      <a class="video-btn" href="https://www.youtube.com/watch?v=wDr5ju8T26s" target="_blank" rel="noopener">Funções Nitrogenadas (Aminas e Amidas)</a>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SEÇÃO 11: LISTA 5 RESOLVIDA ====================== -->
+<section id="sec11">
+  <h2 class="section-title"><span class="num">11</span>Lista 5 — Resolução Comentada</h2>
+  <p class="section-subtitle">Todas as 11 questões resolvidas passo a passo, com explicação didática do raciocínio.</p>
+
+  <div class="note-box">
+    <strong>Sobre a lista</strong>
+    A Lista 5 do Colégio Agostiniano Mendel cobre ácidos graxos e lipídeos. As 4 primeiras questões usam as estruturas de ácido graxo <strong>A (saturado)</strong> e <strong>B (insaturado)</strong> dadas na lista, mais o glicerol.
+  </div>
+
+  <div class="question">
+    <div class="q-header"><span class="q-num">01</span><span class="q-source">Combinação 3A + 1 glicerol</span></div>
+    <p class="q-statement">A combinação de 3 moléculas de A com 1 molécula de glicerol produzirá óleo ou gordura?</p>
+    <div class="q-resolution">
+      <strong>Resolução</strong>
+      <p>O ácido graxo <strong>A é saturado</strong> (todas ligações simples). Quando 3 cadeias saturadas formam um triglicerídeo, elas se empacotam bem, gerando altas FIMs e temperatura de fusão elevada.</p>
+      <div class="q-answer">✅ Resposta: GORDURA (sólida em temperatura ambiente)</div>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-header"><span class="q-num">02</span><span class="q-source">Combinação 3B + 1 glicerol</span></div>
+    <p class="q-statement">A combinação de 3 moléculas de B com 1 molécula de glicerol produzirá óleo ou gordura?</p>
+    <div class="q-resolution">
+      <strong>Resolução</strong>
+      <p>O ácido graxo <strong>B é insaturado</strong> (apresenta ligações duplas C=C). As duplas criam "dobras" na cadeia, dificultando o empacotamento. Resultado: FIMs menores, TF mais baixa.</p>
+      <div class="q-answer">✅ Resposta: ÓLEO (líquido em temperatura ambiente)</div>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-header"><span class="q-num">03</span><span class="q-source">Combinação 2A + 1B + 1 glicerol</span></div>
+    <p class="q-statement">A combinação de 2 moléculas de A e 1 molécula de B com 1 molécula de glicerol produzirá óleo ou gordura?</p>
+    <div class="q-resolution">
+      <strong>Resolução</strong>
+      <p>Como 2 das 3 cadeias são saturadas (A) e apenas 1 é insaturada (B), o caráter saturado predomina. O empacotamento é razoavelmente alto, mas a única cadeia insaturada introduz alguma dobra. A classificação depende exatamente do ponto de fusão e da temperatura ambiente considerada, mas pela predominância saturada:</p>
+      <div class="q-answer">✅ Resposta: Tendencialmente GORDURA (predominância de cadeias saturadas)</div>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-header"><span class="q-num">04</span><span class="q-source">Identifique X da saponificação</span></div>
+    <p class="q-statement">A equação representa a saponificação de um triglicerídeo (todas as cadeias = C₁₅H₃₁) com 3 NaOH, formando 3 X + glicerol. Indique a fórmula estrutural de X.</p>
+    <div class="q-resolution">
+      <strong>Resolução</strong>
+      <p>Na saponificação, o triglicerídeo + 3 NaOH → 3 sais de ácido graxo (sabão) + glicerol. Como as 3 cadeias são iguais (C₁₅H₃₁), o produto X é:</p>
+      <div class="formula">X = CH₃–(CH₂)₁₄–COO⁻Na⁺ &nbsp;ou&nbsp; C₁₅H₃₁–COONa</div>
+      <p>É o <strong>palmitato de sódio</strong> (= hexadecanoato de sódio) — um sabão!</p>
+      <div class="q-answer">✅ Resposta: CH₃–(CH₂)₁₄–COO⁻Na⁺ (sal de ácido graxo = sabão)</div>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-header"><span class="q-num">05</span><span class="q-source">Fatec-SP — Sabão de cinzas</span></div>
+    <p class="q-statement">A potassa (K₂CO₃, obtida das cinzas) sofre hidrólise. A produção do sabão é possível porque a hidrólise da potassa leva à formação de um meio fortemente: a) ácido (esterificação); b) ácido (saponificação); c) alcalino (saponificação); d) ácido (hidrólise da gordura); e) alcalino (esterificação).</p>
+    <div class="q-resolution">
+      <strong>Resolução</strong>
+      <p>O carbonato de potássio (K₂CO₃) em água sofre hidrólise gerando íons OH⁻ (porque o CO₃²⁻ é base conjugada do ácido fraco H₂CO₃). Isso gera meio <strong>alcalino</strong>. Em meio alcalino, com gordura, ocorre <strong>saponificação</strong> (hidrólise alcalina dos triglicerídeos).</p>
+      <div class="q-answer">✅ Resposta: Alternativa C — alcalino, promovendo a saponificação</div>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-header"><span class="q-num">06</span><span class="q-source">UF-PE — Sabão (A) e detergente (B)</span></div>
+    <p class="q-statement">Sequência V/F sobre estruturas de sabão (A) e detergente (B).</p>
+    <div class="q-resolution">
+      <strong>Resolução</strong>
+      <ul class="bullet">
+        <li><strong>I (V)</strong> — Ambos atuam por formação de micelas em contato com gorduras e água ✅</li>
+        <li><strong>II (V)</strong> — Sabão deriva de ácido carboxílico (–COOH); detergente, de ácido sulfônico (–SO₃H) ✅</li>
+        <li><strong>III (F)</strong> — A parte <strong>apolar</strong> do composto A tem afinidade com <strong>gordura</strong>, NÃO com água ❌</li>
+        <li><strong>IV (F)</strong> — O grupo polar do detergente tem afinidade com <strong>água</strong>, NÃO com gordura ❌</li>
+        <li><strong>V (V)</strong> — Ambos são <strong>tensoativos</strong>, reduzindo tensão superficial da água ✅</li>
+      </ul>
+      <div class="q-answer">✅ Resposta: V — V — F — F — V</div>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-header"><span class="q-num">07</span><span class="q-source">UF-PE — Saponificação</span></div>
+    <p class="q-statement">Classificação de 5 afirmações sobre a equação genérica da saponificação com KOH.</p>
+    <div class="q-resolution">
+      <strong>Resolução</strong>
+      <ul class="bullet">
+        <li><strong>I (V)</strong> — Um produto é o sal de ácido carboxílico de cadeia longa (R–COO⁻K⁺) ✅</li>
+        <li><strong>II (V)</strong> — Esses sais formam micelas, sendo usados em limpeza ✅</li>
+        <li><strong>III (V)</strong> — O outro produto é a glicerina (triol) ✅</li>
+        <li><strong>IV (V)</strong> — A glicerina pode ser usada para fazer trinitroglicerina (explosivo) ✅</li>
+        <li><strong>V (F)</strong> — Os ácidos carboxílicos de cadeia longa <strong>NÃO</strong> são solúveis em água como seus sais. Os sais (anfifílicos) formam micelas com mais eficiência ❌</li>
+      </ul>
+      <div class="q-answer">✅ Resposta: V — V — V — V — F</div>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-header"><span class="q-num">08</span><span class="q-source">UFJF — Biodiesel a partir de triglicerídeo</span></div>
+    <p class="q-statement">Triglicerídeo + 3 CH₃OH → glicerina + biodiesel. (a) átomos de C saturados na glicerina e fórmula molecular do componente do biodiesel. (b) função orgânica e massa molar do biodiesel. (c) hidrólise do biodiesel com NaOH.</p>
+    <div class="q-resolution">
+      <strong>Resolução</strong>
+
+      <p><strong>(a)</strong> A glicerina (C₃H₈O₃) tem <strong>3 átomos de C saturados</strong>. Cada cadeia do triglicerídeo é –O–CO–(CH₂)₁₆–CH₃, então o éster metílico formado é:</p>
+      <div class="formula">CH₃–(CH₂)₁₆–COOCH₃ &nbsp;→&nbsp; fórmula molecular C₁₉H₃₈O₂</div>
+
+      <p><strong>(b)</strong> A função orgânica presente é <strong>éster</strong>. Massa molar:</p>
+      <div class="formula">M = 19(12) + 38(1) + 2(16) = 228 + 38 + 32 = <strong>298 g/mol</strong></div>
+
+      <p><strong>(c)</strong> Hidrólise básica do éster metílico → metanol + sal orgânico (sabão):</p>
+      <div class="formula">CH₃–(CH₂)₁₆–COO⁻Na⁺ &nbsp;(estearato de sódio, um sabão)</div>
+
+      <div class="q-answer">✅ Glicerol = 3 C saturados; Biodiesel = C₁₉H₃₈O₂; M = 298 g/mol; sabão = estearato de Na</div>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-header"><span class="q-num">09</span><span class="q-source">ENEM — Lipossomos</span></div>
+    <p class="q-statement">Os fosfolipídeos em água formam lipossomos (bicamada lipídica). Esse arranjo se deve à natureza dos fosfolipídeos:</p>
+    <div class="q-resolution">
+      <strong>Resolução</strong>
+      <p>Os fosfolipídeos têm uma <strong>cabeça polar</strong> (grupo fosfato, hidrofílica) e <strong>caudas apolares</strong> (cadeias de ácido graxo, hidrofóbicas). É a <strong>natureza anfifílica</strong> (ou anfipática) que faz com que formem bicamadas — as cabeças polares ficam em contato com a água, e as caudas apolares ficam isoladas no centro.</p>
+      <div class="q-answer">✅ Resposta: Alternativa E — anfifílica (parte hidrofílica + parte hidrofóbica)</div>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-header"><span class="q-num">10</span><span class="q-source">UNIFESP — Triglicerídeo com R, R', R''</span></div>
+    <p class="q-statement">Triglicerídeo formado pela esterificação entre glicerol e 3 ácidos graxos. (a) Classe de nutriente e função. (b) Para R = R' = R'' = CH₃–(CH₂)₁₀–, escreva os produtos com NaOH(aq) e calcule a massa de NaOH para reagir com 31,9 g do triglicerídeo. (c) Como funciona a ação emulsificante.</p>
+    <div class="q-resolution">
+      <strong>Resolução</strong>
+
+      <p><strong>(a)</strong> Classe: <strong>lipídeos</strong> (especificamente triglicerídeos). Função nutricional: <strong>reserva energética</strong> (9 kcal/g).</p>
+
+      <p><strong>(b)</strong> Ligações entre glicerol e cadeias = função <strong>éster</strong>. Equação global da saponificação:</p>
+      <div class="formula">C₃H₅[OOC–(CH₂)₁₀–CH₃]₃ + 3 NaOH → C₃H₅(OH)₃ + 3 CH₃–(CH₂)₁₀–COO⁻Na⁺</div>
+      <p>Fórmula molecular do triglicerídeo: <strong>C₃₉H₇₄O₆</strong></p>
+      <div class="formula">M = 39(12) + 74(1) + 6(16) = 468 + 74 + 96 = <strong>638 g/mol</strong></div>
+      <p>Estequiometria: 638 g triglicerídeo → 120 g NaOH (3 × 40 g/mol)</p>
+      <div class="formula">
+       638 g ─── 120 g NaOH<br>
+       31,9 g ─── x<br>
+       x = (31,9 × 120) / 638 = <strong>6,0 g de NaOH</strong>
+      </div>
+
+      <p><strong>(c)</strong> Os sais orgânicos formados são <strong>anfifílicos</strong>: cadeia apolar longa (afinidade por gordura) + extremidade polar/iônica (afinidade por água). Formam <strong>micelas</strong>, prendendo a gordura no centro e permitindo dispersão em água. Isso explica a limpeza: a gordura é "carregada" pela água através das micelas.</p>
+
+      <div class="q-answer">✅ Lipídeo (reserva); 6,0 g de NaOH; ação anfifílica formando micelas</div>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-header"><span class="q-num">11</span><span class="q-source">Triglicerídeo com 2 cadeias insaturadas + 1 saturada</span></div>
+    <p class="q-statement">Triglicerídeo com 2 cadeias –(CH₂)₇–CH=CH–(CH₂)₇–CH₃ (insaturadas) e 1 cadeia –(CH₂)₁₄–CH₃ (saturada). Vários cálculos estequiométricos.</p>
+    <div class="q-resolution">
+      <strong>Resolução</strong>
+
+      <p><strong>(a) Fórmulas moleculares dos 3 ácidos formados na hidrólise ácida:</strong></p>
+      <ul class="bullet">
+        <li><strong>2 mol de ácido insaturado:</strong> C₁₈H₃₄O₂ (ácido oleico) — 1 dupla</li>
+        <li><strong>1 mol de ácido saturado:</strong> C₁₆H₃₂O₂ (ácido palmítico) — apenas ligações simples</li>
+      </ul>
+
+      <p><strong>(b) Hidrólise ácida de 171,6 g com rendimento de 80%:</strong></p>
+      <p>Fórmula molecular do triglicerídeo: C₃H₈O₃ + 2 C₁₈H₃₄O₂ + C₁₆H₃₂O₂ − 3 H₂O = <strong>C₅₅H₁₀₂O₆</strong></p>
+      <div class="formula">M = 55(12) + 102(1) + 6(16) = 660 + 102 + 96 = <strong>858 g/mol</strong></div>
+      <p>n(triglicerídeo) = 171,6 / 858 = <strong>0,2 mol</strong></p>
+
+      <p>Massas molares: Glicerol = 92; Ác. insat. = 282; Ác. sat. = 256</p>
+      <p>Rendimento teórico (100%):</p>
+      <ul class="bullet">
+        <li>Glicerol: 0,2 × 92 = 18,4 g</li>
+        <li>Ácido insaturado: 0,2 × 2 × 282 = 112,8 g</li>
+        <li>Ácido saturado: 0,2 × 256 = 51,2 g</li>
+      </ul>
+      <p>Com 80% de rendimento:</p>
+      <ul class="bullet">
+        <li><strong>Glicerol: 18,4 × 0,80 = 14,72 g</strong></li>
+        <li><strong>Ácido insaturado: 112,8 × 0,80 = 90,24 g</strong></li>
+        <li><strong>Ácido saturado: 51,2 × 0,80 = 40,96 g</strong></li>
+      </ul>
+
+      <p><strong>(c) Saponificação completa com NaOH:</strong></p>
+      <p>1 mol triglicerídeo + 3 mol NaOH → 1 glicerol + 3 sabões</p>
+      <p>n(NaOH) = 0,2 × 3 = 0,6 mol → <strong>m(NaOH) = 0,6 × 40 = 24,0 g</strong></p>
+      <p>Sais formados:</p>
+      <ul class="bullet">
+        <li>Sal insaturado C₁₈H₃₃O₂Na (M = 304): 0,4 mol × 304 = 121,6 g</li>
+        <li>Sal saturado C₁₆H₃₁O₂Na (M = 278): 0,2 mol × 278 = 55,6 g</li>
+        <li><strong>Massa total de sabão: 121,6 + 55,6 = 177,2 g</strong></li>
+      </ul>
+
+      <p><strong>(d) Hidrogenação completa do triglicerídeo X:</strong></p>
+      <p>São 2 duplas → adiciona 2 mol de H₂:</p>
+      <div class="formula">C₅₅H₁₀₂O₆ + 2 H₂ → C₅₅H₁₀₆O₆</div>
+      <div class="formula">M(X) = 55(12) + 106(1) + 6(16) = 660 + 106 + 96 = <strong>862 g/mol</strong></div>
+      <p>Alcoólise completa de X com metanol (3 CH₃OH):</p>
+      <div class="formula">
+       X (triglicerídeo saturado) + 3 CH₃OH → Glicerol + 2 octadecanoato de metila + 1 hexadecanoato de metila
+      </div>
+
+      <div class="q-answer">✅ Todos os cálculos resolvidos passo a passo!</div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>Dica de ouro para questões de triglicerídeos</strong>
+    Sempre comece identificando as cadeias (saturadas ou insaturadas), montando a fórmula molecular do triglicerídeo, calculando a massa molar e o número de mols. A partir daí, qualquer estequiometria flui. <em>Não pule essa etapa!</em>
+  </div>
+</section>
+
+<!-- ====================== SEÇÃO 12: REVISÃO FINAL E VÍDEOS ====================== -->
+<section id="sec12">
+  <h2 class="section-title"><span class="num">12</span>Revisão Final & Vídeos</h2>
+  <p class="section-subtitle">O que mais cai em prova, pegadinhas frequentes e vídeos para complementar.</p>
+
+  <h3>📌 O que mais cai em vestibular</h3>
+
+  <div class="review-card">
+    <h4>Funções oxigenadas</h4>
+    <ul class="clean">
+      <li>Diferenciar <strong>álcool, fenol e enol</strong> pelo carbono onde o OH está ligado</li>
+      <li>Nomear aldeído (sufixo AL) × cetona (sufixo ONA)</li>
+      <li>Numeração da cetona só a partir de <strong>5 carbonos</strong></li>
+      <li>Aldeído tem o C da carbonila na <strong>ponta</strong>; cetona no <strong>meio</strong></li>
+    </ul>
+  </div>
+
+  <div class="review-card">
+    <h4>Tautomeria</h4>
+    <ul class="clean">
+      <li>Apenas <strong>2 tipos:</strong> aldo-enólica e ceto-enólica</li>
+      <li>Equilíbrio sempre <strong>deslocado para o lado da carbonila</strong> (mais estável)</li>
+      <li>Migra <strong>H + par de elétrons</strong> simultaneamente</li>
+      <li>É um caso de <strong>isomeria funcional dinâmica</strong></li>
+    </ul>
+  </div>
+
+  <div class="review-card">
+    <h4>Ácidos carboxílicos e ésteres</h4>
+    <ul class="clean">
+      <li>Sufixo IUPAC: ácido ____OICO / éster ____OATO de ____A</li>
+      <li>Ácidos carboxílicos são <strong>ácidos fracos</strong> (α &lt; 5%)</li>
+      <li>Esterificação: ácido + álcool ⇌ éster + água (<strong>OH do ácido + H do álcool</strong>)</li>
+      <li>Ésteres conferem <strong>aromas e sabores</strong> de frutas</li>
+    </ul>
+  </div>
+
+  <div class="review-card">
+    <h4>Ácidos graxos e lipídeos</h4>
+    <ul class="clean">
+      <li><strong>Ácido graxo</strong> = ácido carboxílico com C ≥ 12</li>
+      <li>Cadeia <strong>saturada → gordura</strong> (sólida); insaturada → óleo (líquido)</li>
+      <li><strong>Fórmula geral saturado:</strong> C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub></li>
+      <li>Triglicerídeo = 1 glicerol + 3 ácidos graxos (esterificação tripla)</li>
+      <li>Decorar os prefixos IUPAC <strong>10–20 C</strong> (dec, undec, dodec...)</li>
+    </ul>
+  </div>
+
+  <div class="review-card">
+    <h4>Reações de triglicerídeo</h4>
+    <ul class="clean">
+      <li><strong>Hidrólise ácida</strong> → glicerol + 3 ácidos graxos</li>
+      <li><strong>Saponificação</strong> (hidrólise básica) → glicerol + 3 sabões</li>
+      <li><strong>Transesterificação</strong> com metanol/etanol → glicerol + 3 ésteres = <strong>biodiesel</strong></li>
+      <li><strong>Hidrogenação</strong> (cat. + Δ) → satura as duplas (margarina, gorduras trans!)</li>
+    </ul>
+  </div>
+
+  <div class="review-card">
+    <h4>Sabões, detergentes, micelas</h4>
+    <ul class="clean">
+      <li>Sabão = sal de <strong>ácido carboxílico</strong> de cadeia longa</li>
+      <li>Detergente = sal de <strong>ácido sulfônico</strong> de cadeia longa</li>
+      <li>Ambos são <strong>anfifílicos</strong> e <strong>tensoativos</strong></li>
+      <li>Em água: formam <strong>micelas</strong> (cauda apolar dentro, cabeça polar fora)</li>
+      <li>Cuidado: parte apolar tem afinidade com <strong>gordura</strong>, NÃO com água!</li>
+    </ul>
+  </div>
+
+  <div class="review-card">
+    <h4>Aminas e amidas</h4>
+    <ul class="clean">
+      <li><strong>Amina:</strong> N ligado a cadeia carbônica (sem carbonila) — <strong>básica</strong></li>
+      <li><strong>Amida:</strong> N ligado à carbonila (–CO–N) — <strong>neutra</strong></li>
+      <li>Amina primária/secundária/terciária = 1/2/3 H substituídos</li>
+      <li>Ligação peptídica (proteínas) = ligação <strong>amida</strong></li>
+    </ul>
+  </div>
+
+  <h3>🎯 Pegadinhas mais frequentes</h3>
+
+  <div class="warn-box">
+    <strong>Pegadinha 1 — Álcool vs. Fenol vs. Enol</strong>
+    OH em Csp³ saturado = álcool. OH em Csp² aromático = fenol. OH em Csp² <em>não</em> aromático (alceno) = enol.
+  </div>
+
+  <div class="warn-box">
+    <strong>Pegadinha 2 — Aldeído vs. Cetona</strong>
+    Aldeído sempre na PONTA da cadeia (carbono primário com H). Cetona sempre no MEIO (carbono secundário). Não confundir CHO com CO.
+  </div>
+
+  <div class="warn-box">
+    <strong>Pegadinha 3 — Saponificação NÃO é esterificação</strong>
+    Saponificação = hidrólise <strong>alcalina</strong> de éster, produz sabão. Esterificação = ácido + álcool → éster. São reações opostas/diferentes!
+  </div>
+
+  <div class="warn-box">
+    <strong>Pegadinha 4 — Gordura vs. Óleo</strong>
+    Não é o sabor nem a origem (animal/vegetal). É a presença de insaturações: saturado = gordura (sólida); insaturado = óleo (líquido). Por isso o azeite (vegetal) é óleo, mas a manteiga de cacau (vegetal) é gordura sólida.
+  </div>
+
+  <div class="warn-box">
+    <strong>Pegadinha 5 — Biodiesel ≠ Sabão</strong>
+    Biodiesel = transesterificação (com álcool, gera éster). Sabão = saponificação (com base, gera sal). Não confundir!
+  </div>
+
+  <h3>📺 Coletânea final de vídeos recomendados</h3>
+
+  <div class="videos-block">
+    <h4>Funções Orgânicas em geral</h4>
+    <div class="video-btns">
+      <a class="video-btn" href="https://www.youtube.com/watch?v=ZyoGoLlzSZ4" target="_blank" rel="noopener">Funções Oxigenadas — Stoodi</a>
+      <a class="video-btn" href="https://www.youtube.com/watch?v=83yLiBEv4mM" target="_blank" rel="noopener">Funções Oxigenadas Completas</a>
+      <a class="video-btn" href="https://www.youtube.com/watch?v=zRggv75T7B4" target="_blank" rel="noopener">Identificação de Funções — Ferretto</a>
+      <a class="video-btn" href="https://www.youtube.com/watch?v=UPHZckCQRbE" target="_blank" rel="noopener">Revisão em Exercícios — Marcelão</a>
+    </div>
+  </div>
+
+  <div class="videos-block">
+    <h4>Aldeídos, Cetonas e Tautomeria</h4>
+    <div class="video-btns">
+      <a class="video-btn" href="https://www.youtube.com/watch?v=8Z4kJ5jHBCM" target="_blank" rel="noopener">Aldeído e Cetona — Paulo Valim</a>
+      <a class="video-btn" href="https://www.youtube.com/watch?v=upckw2g26Fo" target="_blank" rel="noopener">Tautomeria Aldo/Ceto — Prof. Totti</a>
+      <a class="video-btn" href="https://www.youtube.com/watch?v=LREWrRdXKK8" target="_blank" rel="noopener">Tautomeria — Animação 2D</a>
+    </div>
+  </div>
+
+  <div class="videos-block">
+    <h4>Ácidos Carboxílicos e Ésteres</h4>
+    <div class="video-btns">
+      <a class="video-btn" href="https://www.youtube.com/watch?v=vvIDi3bN9cM" target="_blank" rel="noopener">Ácidos Carboxílicos — Khan Academy</a>
+      <a class="video-btn" href="https://www.youtube.com/watch?v=EolCeulDLTg" target="_blank" rel="noopener">Descarboxilação — Khan Academy</a>
+      <a class="video-btn" href="https://www.youtube.com/watch?v=bSp6p8lZHeA" target="_blank" rel="noopener">Derivados de Ácidos — Khan Academy</a>
+    </div>
+  </div>
+
+  <div class="videos-block">
+    <h4>Funções Nitrogenadas — Aminas e Amidas</h4>
+    <div class="video-btns">
+      <a class="video-btn" href="https://www.youtube.com/watch?v=0Zykkn3e9Dw" target="_blank" rel="noopener">Aminas e Amidas — Stoodi</a>
+      <a class="video-btn" href="https://www.youtube.com/watch?v=wDr5ju8T26s" target="_blank" rel="noopener">Funções Nitrogenadas Completas</a>
+    </div>
+  </div>
+
+  <h3>✅ Checklist final — Estou pronto?</h3>
+  <div class="tip-box">
+    <strong>Antes da prova, você precisa saber:</strong>
+    <ul class="bullet">
+      <li>✅ Diferenciar álcool, fenol e enol pela posição do OH</li>
+      <li>✅ Identificar aldeído (CHO) e cetona (–CO–) e nomear via IUPAC e usual</li>
+      <li>✅ Resolver tautomeria aldo/ceto-enólica</li>
+      <li>✅ Nomear ácidos carboxílicos e ésteres (IUPAC e usual)</li>
+      <li>✅ Escrever reações de esterificação, hidrólise (ácida/básica), saponificação</li>
+      <li>✅ Calcular massas e quantidades em reações de triglicerídeos</li>
+      <li>✅ Explicar funcionamento de sabão por micelas e caráter anfifílico</li>
+      <li>✅ Reconhecer biodiesel como produto de transesterificação</li>
+      <li>✅ Diferenciar amina (básica) de amida (neutra) pela ligação do N</li>
+      <li>✅ Classificar aminas em primária/secundária/terciária</li>
+    </ul>
+  </div>
+
+  <div class="def-box" style="text-align:center;margin-top:30px">
+    <strong>Mensagem Final</strong>
+    Você terminou a aula completa! Esse conteúdo cobre praticamente todas as questões de química orgânica funcional de vestibulares brasileiros (FUVEST, UNICAMP, UNESP, UNIFESP, ENEM, MACKENZIE, PUC, etc.). <strong>Releia as pegadinhas, refaça as questões da Lista 5 sem olhar a resolução e assista a pelo menos 2 vídeos.</strong> Sucesso! 🚀
+  </div>
+</section>
+
+<footer>
+  <p>Aula completa de Química Orgânica — Funções Oxigenadas, Nitrogenadas, Ácidos Graxos e Lipídeos<br>
+  Material baseado no caderno do aluno + Lista 5 Colégio Agostiniano Mendel · Bons estudos! 📚</p>
+</footer>
+
+</div>
+
+</body>
+</html>
